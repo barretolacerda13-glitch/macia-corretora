@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mácia Barros Corretora - Gerenciar Imóveis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9A1B1B;
+            --primary-hover: #7A1212;
+            --bg-body: #F4F6F9;
+            --text-main: #1E293B;
+            --success: #128C7E;
+            --success-hover: #0E7064;
+            --danger: #DC2626;
+            --warning: #D97706;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .card-box {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 2px solid #EDF2F7;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        .campo {
+            margin-bottom: 5px;
+        }
+
+        .campo.total {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .campo.total { grid-column: span 1; }
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .campo input, .campo select, .campo textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .campo input:focus, .campo select:focus, .campo textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(154, 27, 27, 0.1);
+        }
+
+        .info-ajuda {
+            font-size: 0.8em;
+            color: #64748B;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .btn-salvar {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-salvar:hover { background-color: var(--success-hover); }
+
+        .tabela-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        th {
+            background-color: #F8FAFC;
+            color: #64748B;
+            font-weight: 600;
+        }
+
+        .acoes-btn {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-acao {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85em;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-editar { background-color: var(--warning); }
+        .btn-editar:hover { background-color: #B45309; }
+
+        .btn-excluir { background-color: var(--danger); }
+        .btn-excluir:hover { background-color: #B91C1C; }
+
+        .btn-voltar {
+            display: block;
+            text-align: center;
+            color: #64748B;
+            text-decoration: none;
+            font-size: 0.95em;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="card-box">
+            <h2 id="tituloForm"><i class="fa-solid fa-house-medical"></i> Cadastrar/Editar Imóvel</h2>
+            
+            <form id="formImovel" onsubmit="salvarImovel(event)">
+                <input type="hidden" id="indexEdicao" value="-1">
+
+                <div class="form-grid">
+                    <div class="campo">
+                        <label for="nome">Nome do Imóvel</label>
+                        <input type="text" id="nome" placeholder="ex: Prédio Comercial - Pompeia" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo">Tipo do Imóvel</label>
+                        <select id="tipo" required>
+                            <option value="casa">Casa Residencial</option>
+                            <option value="apartamento">Apartamento</option>
+                            <option value="galpao">Galpão</option>
+                            <option value="predio">Prédio Comercial</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="preco">Preço (Apenas números)</label>
+                        <input type="number" id="preco" placeholder="ex: 970000" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="foto">Imagem de Capa (Nome do Arquivo)</label>
+                        <input type="text" id="foto" placeholder="ex: pompeia.jpg" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ambientes">Quantidade de Ambientes / Dormitórios</label>
+                        <input type="text" id="ambientes" placeholder="ex: 4 Dormitórios" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="banheiros">Quantidade de Banheiros</label>
+                        <input type="text" id="banheiros" placeholder="ex: 8 Banheiros" required>
+                    </div>
+
+                    <div class="campo total">
+                        <label for="listaGaleria">Arquivos de Imagens para a Galeria Interna</label>
+                        <textarea id="listaGaleria" rows="3" placeholder="pompeia1.jpg, pompeia2.jpg, pompeia3.jpg" required></textarea>
+                        <span class="info-ajuda">Escreva os nomes das fotos separados por vírgula. Elas formarão a galeria dinâmica automaticamente.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-salvar" id="btnSubmit"><i class="fa-solid fa-floppy-disk"></i> Publicar Imóvel</button>
+            </form>
+        </div>
+
+        <div class="card-box">
+            <h2><i class="fa-solid fa-list-check"></i> Imóveis Publicados pelo Painel</h2>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome do Imóvel</th>
+                            <th>Tipo</th>
+                            <th>Preço</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <a href="Pag.Imoveis.html" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i> Sair do Painel Administrativo</a>
+    </div>
+
+    <script>
+        window.onload = atualizarTabela;
+
+        function gerarIdUnico() {
+            return '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function salvarImovel(event) {
+            event.preventDefault();
+
+            const indexEdicao = parseInt(document.getElementById("indexEdicao").value);
+            let listaImoveis = JSON.parse(localStorage.getItem("imoveisCadastrados")) || [];
+
+            // Se for uma edição de item antigo que não possuía ID, geramos um no salvamento
+            const idExistente = indexEdicao !== -1 ? listaImoveis[indexEdicao].id : null;
+
+            const imovel = {
+                id: idExistente || gerarIdUnico(),
+                nome: document.getElementById("nome").value,
+                tipo: document.getElementById("tipo").value,
+                preco: document.getElementById("preco").value,
+                foto: document.getElementById("foto").value,
+                ambientes: document.getElementById("ambientes").value,
+                banheiros: document.getElementById("banheiros").value,
+                linkFotos: "",
+                galeria: document.getElementById("listaGaleria").value
+            };
+
+            imovel.linkFotos = `Galeria.html?id=${imovel.id}`;
+
+            if (indexEdicao === -1) {
+                // Novo Cadastro
+                listaImoveis.push(imovel);
+                alert("Imóvel e Galeria publicados com sucesso!");
+            } else {
+                // Atualização por Index
+                listaImoveis[indexEdicao] = imovel;
+                alert("Alterações salvas com sucesso!");
+                
+                // Resetando o formulário para modo cadastro
+                document.getElementById("indexEdicao").value = "-1";
+                document.getElementById("tituloForm").innerHTML = `<i class="fa-solid fa-house-medical"></i> Cadastrar/Editar Imóvel`;
+                document.getElementById("btnSubmit").innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Publicar Imóvel`;
+            }
+
+            localStorage.setItem("imoveisCadastrados", JSON.stringify(listaImoveis));
+            document.getElementById("formImovel").reset();
+            atualizarTabela();
+        }
+
+        function atualizarTabela() {
+            const corpoTabela = document.getElementById("corpoTabela");
+            corpoTabela.innerHTML = "";
+
+            let listaImoveis = JSON.parse(localStorage.getItem("imoveisCadastrados")) || [];
+
+            if (listaImoveis.length === 0) {
+                corpoTabela.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748B;">Nenhum imóvel criado por formulário ainda.</td></tr>`;
+                return;
+            }
+
+            listaImoveis.forEach((imovel, index) => {
+                let precoFormatado = parseFloat(imovel.preco).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                
+                corpoTabela.innerHTML += `
+                    <tr>
+                        <td><strong>${imovel.nome}</strong></td>
+                        <td><span style="text-transform: capitalize;">${imovel.tipo}</span></td>
+                        <td>${precoFormatado}</td>
+                        <td>
+                            <div class="acoes-btn">
+                                <button class="btn-acao btn-editar" onclick="prepararEdicao(${index})"><i class="fa-solid fa-pen-to-square"></i> Editar</button>
+                                <button class="btn-acao btn-excluir" onclick="excluirImovel(${index})"><i class="fa-solid fa-trash"></i> Excluir</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function prepararEdicao(index) {
+            let listaImoveis = JSON.parse(localStorage.getItem("imoveisCadastrados")) || [];
+            const imovel = listaImoveis[index];
+
+            if (!imovel) return;
+
+            document.getElementById("indexEdicao").value = index;
+            document.getElementById("nome").value = imovel.nome;
+            document.getElementById("tipo").value = imovel.tipo;
+            document.getElementById("preco").value = imovel.preco;
+            document.getElementById("foto").value = imovel.foto;
+            document.getElementById("ambientes").value = imovel.ambientes;
+            document.getElementById("banheiros").value = imovel.banheiros;
+            document.getElementById("listaGaleria").value = imovel.galeria || "";
+
+            document.getElementById("tituloForm").innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Editando Imóvel & Galeria`;
+            document.getElementById("btnSubmit").innerHTML = `<i class="fa-solid fa-check"></i> Salvar Modificações`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function excluirImovel(index) {
+            if (confirm("Deseja mesmo excluir este imóvel e sua respectiva galeria?")) {
+                let listaImoveis = JSON.parse(localStorage.getItem("imoveisCadastrados")) || [];
+                
+                // Remove do Array baseado na posição exata da tabela
+                listaImoveis.splice(index, 1);
+                
+                localStorage.setItem("imoveisCadastrados", JSON.stringify(listaImoveis));
+                atualizarTabela();
+            }
+        }
+    </script>
+</body>
+</html>

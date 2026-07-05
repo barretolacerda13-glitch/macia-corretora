@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Fotos - Mácia Barros Corretora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9A1B1B;
+            --bg-body: #111827;
+            --card-bg: #1F2937;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-body);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-galeria {
+            text-align: center;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .header-galeria h1 {
+            color: #F3F4F6;
+            margin-bottom: 5px;
+            font-size: 2em;
+        }
+
+        .slide-container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .meuSlide {
+            display: none;
+            text-align: center;
+        }
+
+        .meuSlide img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            background-color: #000;
+            display: block;
+        }
+
+        .btn-nav {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            border-none;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 0 4px 4px 0;
+            user-select: none;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn-nav.dir {
+            right: 0;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary);
+        }
+
+        .numero-txt {
+            color: #9CA3AF;
+            font-size: 14px;
+            padding: 12px;
+            position: absolute;
+            top: 0;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .grid-miniaturas {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            max-width: 800px;
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .miniatura {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+            opacity: 0.5;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .miniatura:hover, .ativa {
+            opacity: 1;
+            border-color: var(--primary);
+        }
+
+        .btn-voltar {
+            margin-top: 30px;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background-color: #7A1212;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-galeria">
+        <h1 id="nomeImovelTitulo">Carregando Imóvel...</h1>
+        <p style="color: #9CA3AF;"><i class="fa-solid fa-images"></i> Galeria de Fotos Oficial</p>
+    </div>
+
+    <div class="slide-container" id="containerSlides">
+        <button class="btn-nav esq" onclick="mudarSlide(-1)">&#10094;</button>
+        <button class="btn-nav dir" onclick="mudarSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="grid-miniaturas" id="containerMiniaturas"></div>
+
+    <a href="Pag.Imoveis.html" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i> Voltar para os Imóveis</a>
+
+    <script>
+        let slideIndex = 1;
+
+        function obterParametroUrl(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function carregarGaleria() {
+            const id = obterParametroUrl('id');
+            let listaImoveis = JSON.parse(localStorage.getItem("imoveisCadastrados")) || [];
+            const imovel = listaImoveis.find(item => item.id === id);
+
+            if (!imovel) {
+                document.getElementById("nomeImovelTitulo").innerText = "Galeria não encontrada";
+                return;
+            }
+
+            document.getElementById("nomeImovelTitulo").innerText = imovel.nome;
+
+            // Transforma a string do textarea de volta em array de imagens
+            const fotos = imovel.galeria.split(',').map(item => item.trim());
+
+            const containerSlides = document.getElementById("containerSlides");
+            const containerMiniaturas = document.getElementById("containerMiniaturas");
+
+            fotos.forEach((foto, index) => {
+                if(foto) {
+                    // Injeta os slides estruturalmente
+                    const divSlide = document.createElement('div');
+                    divSlide.className = 'meuSlide';
+                    divSlide.innerHTML = `
+                        <div class="numero-txt">${index + 1} / ${fotos.length}</div>
+                        <img src="${foto}" alt="Foto ${index + 1}">
+                    `;
+                    containerSlides.insertBefore(divSlide, containerSlides.firstChild);
+
+                    // Injeta as miniaturas inferiores
+                    const imgMinia = document.createElement('img');
+                    imgMinia.className = 'miniatura';
+                    imgMinia.src = foto;
+                    imgMinia.onclick = () => irParaSlide(index + 1);
+                    containerMiniaturas.appendChild(imgMinia);
+                }
+            });
+
+            exibirSlides(slideIndex);
+        }
+
+        function mudarSlide(n) {
+            exibirSlides(slideIndex += n);
+        }
+
+        function irParaSlide(n) {
+            exibirSlides(slideIndex = n);
+        }
+
+        function exibirSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("meuSlide");
+            let miniaturas = document.getElementsByClassName("miniatura");
+            
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (i = 0; i < miniaturas.length; i++) {
+                miniaturas[i].className = miniaturas[i].className.replace(" ativa", "");
+            }
+            
+            if(slides[slideIndex-1]) {
+                slides[slideIndex-1].style.display = "block";
+                miniaturas[slideIndex-1].className += " ativa";
+            }
+        }
+
+        window.onload = carregarGaleria;
+    </script>
+</body>
+</html>

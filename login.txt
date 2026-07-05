@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mácia Barros Corretora - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9A1B1B;
+            --primary-hover: #7A1212;
+            --bg-body: #F4F6F9;
+            --text-main: #1E293B;
+            --success: #128C7E;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--text-main);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .login-card p {
+            color: #64748B;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(154, 27, 27, 0.1);
+        }
+
+        .btn-entrar {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-entrar:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .msg-erro {
+            color: #DC2626;
+            font-size: 0.85em;
+            margin-top: 15px;
+            display: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2><i class="fa-solid fa-lock"></i> Painel Mácia Barros</h2>
+            <p>Insira suas credenciais para gerenciar os imóveis</p>
+
+            <form id="formLogin" onsubmit="validarLogin(event)">
+                <div class="campo">
+                    <label for="usuario">Usuário</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="usuario" placeholder="Ex: admin" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="senha" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-entrar">
+                    <i class="fa-solid fa-right-to-bracket"></i> Acessar Painel
+                </button>
+
+                <div id="erroLogin" class="msg-erro">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Usuário ou senha incorretos!
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function validarLogin(event) {
+            event.preventDefault();
+
+            const usuarioInserido = document.getElementById("usuario").value;
+            const senhaInserida = document.getElementById("senha").value;
+            const erroLogin = document.getElementById("erroLogin");
+
+            // --- CONFIGURAÇÃO DE USUÁRIO E SENHA ---
+            const usuarioCorreto = "admin";
+            const senhaCorreta = "marcia123"; 
+
+            if (usuarioInserido === usuarioCorreto && senhaInserida === senhaCorreta) {
+                // Oculta erro caso esteja visível
+                erroLogin.style.display = "none";
+                
+                // Salva uma sessão simples para controle (opcional)
+                localStorage.setItem("logado", "true");
+                
+                // Redireciona para a página do painel administrativo
+                // Altere o nome do arquivo abaixo se o seu painel tiver outro nome
+                window.location.href = "cadastro-imoveis.html"; 
+            } else {
+                // Exibe a mensagem de erro na tela
+                erroLogin.style.display = "block";
+                document.getElementById("senha").value = ""; // Limpa o campo de senha
+            }
+        }
+    </script>
+</body>
+</html>

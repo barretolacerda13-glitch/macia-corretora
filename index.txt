@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mácia Barros Corretora</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Variáveis de Cores Universais (Design System idêntico às outras páginas) */
+        :root {
+            --primary: #9A1B1B;       /* Vermelho Vinho Elegante */
+            --primary-hover: #7A1212; /* Vermelho mais escuro para o hover */
+            --secondary: #1E3A8A;     /* Azul Marinho Corporativo */
+            --secondary-hover: #132558;
+            --whatsapp: #128C7E;      /* Verde oficial do WhatsApp */
+            --instagram: #E1306C;     /* Rosa oficial do Instagram */
+            --bg-body: #F4F6F9;        /* Fundo cinza azulado muito suave */
+            --text-main: #1E293B;      /* Azul escuro quase preto para textos */
+            --text-muted: #64748B;     /* Cinza para descrições */
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Suavização de transições nos botões */
+        button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Efeitos ao passar o mouse (Hover) */
+        .btn-nav:hover {
+            background-color: var(--primary) !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(154, 27, 27, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #0E7064 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(18, 140, 126, 0.25);
+        }
+
+        .btn-instagram:hover {
+            background-color: #B81F50 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(225, 48, 108, 0.25);
+        }
+
+        /* Ajustes responsivos para celular */
+        @media (max-width: 768px) {
+            .nav-container, .contact-container {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-nav, .btn-contact {
+                width: 100% !important;
+            }
+            header h1 {
+                font-size: 2.1em !important;
+            }
+            header p {
+                font-size: 1em !important;
+            }
+            section {
+                padding: 30px 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header style="background: linear-gradient(135deg, #9A1B1B 0%, #6B1111 100%); color: white; padding: 60px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+        <h1 style="margin: 0; font-size: 2.8em; font-weight: 800; letter-spacing: -0.5px;">Mácia Barros Corretora</h1>
+        <p style="margin: 12px 0 0 0; font-size: 1.2em; opacity: 0.85; font-weight: 300;">Os melhores apartamentos, casas e galpões na região de Natal/RN</p>
+    </header>
+
+    <nav style="background-color: #ffffff; padding: 15px 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: center; border-bottom: 1px solid #EDF2F7; position: sticky; top: 0; z-index: 100;">
+        <div class="nav-container" style="max-width: 1200px; margin: 0 auto; display: flex; gap: 15px; justify-content: center;">
+            
+            <a href="Pag.Imoveis.html" style="text-decoration: none;">
+                <button class="btn-nav" style="padding: 12px 24px; background-color: var(--secondary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95em;">
+                    <i class="fa-solid fa-house-chimney"></i> Ver Imóveis
+                </button>
+            </a>
+
+            <a href="Corretora.html" style="text-decoration: none;">
+                <button class="btn-nav" style="padding: 12px 24px; background-color: var(--secondary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.95em;">
+                    <i class="fa-solid fa-user-tie"></i> Sobre a Corretora
+                </button>
+            </a>
+
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 60px auto; padding: 0 20px;">
+
+        <section style="background-color: white; padding: 50px 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); text-align: center; max-width: 650px; margin: 0 auto; border: 1px solid #E2E8F0;">
+            <h2 style="color: var(--text-main); margin-top: 0; font-size: 2em; font-weight: 700; letter-spacing: -0.5px;">Entrar em Contato</h2>
+            <p style="color: var(--text-muted); margin-bottom: 35px; font-size: 1.05em; line-height: 1.6;">Escolha a sua rede de preferência para falar diretamente com a corretora Mácia Barros e tirar suas dúvidas:</p>
+            
+            <div class="contact-container" style="display: flex; gap: 16px; justify-content: center;">
+                
+                <a href="https://api.whatsapp.com/send?phone=558487295768&text=Olá%20Mácia,%20vi%20o%20seu%20site%20e%20gostaria%20de%20informações!" target="_blank" style="text-decoration: none; flex: 1;">
+                    <button class="btn-contact btn-whatsapp" style="width: 100%; padding: 14px 28px; background-color: var(--whatsapp); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 1em;">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.2em;"></i> WhatsApp
+                    </button>
+                </a>
+
+                <a href="https://www.instagram.com/maciabarroscorretora/" target="_blank" style="text-decoration: none; flex: 1;">
+                    <button class="btn-contact btn-instagram" style="width: 100%; padding: 14px 28px; background-color: var(--instagram); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 1em;">
+                        <i class="fa-brands fa-instagram" style="font-size: 1.2em;"></i> Instagram
+                    </button>
+                </a>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 40px 20px; background-color: #1E293B; color: #94A3B8; font-size: 0.95em; border-top: 5px solid var(--primary); margin-top: 100px;">
+        <p style="margin: 0; color: white; font-weight: 600; margin-bottom: 8px;">Mácia Barros Corretora de Imóveis</p>
+        <p style="margin: 0; font-size: 0.85em;">&copy; 2026 Mácia Imóveis. Todos os direitos reservados. Natal/RN.</p>
+    </footer>
+
+</body>
+</html>

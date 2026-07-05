@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mácia Barros Corretora - Galeria de Fotos</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Variáveis de Cores Universais --- */
+        :root {
+            --primary: #9A1B1B;       /* Vermelho Vinho Elegante */
+            --primary-hover: #7A1212; 
+            --secondary: #1E3A8A;     
+            --bg-body: #F4F6F9;       
+            --text-main: #1E293B;     
+            --text-muted: #64748B;    
+            --slate-dark: #1E293B;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, #7A1212 0%, #9A1B1B 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.6em;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* --- Conteúdo Principal --- */
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .titulo-galeria {
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-size: 2em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitulo-galeria {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            font-size: 1.05em;
+        }
+
+        /* --- Container do Carrossel --- */
+        .carrossel-wrapper {
+            position: relative;
+            max-width: 100%;
+            background-color: #FFFFFF;
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
+        }
+
+        /* --- Item da Foto e Animação --- */
+        .minha-foto {
+            animation: fade 0.4s ease-in-out;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.4; } 
+            to { opacity: 1; }
+        }
+
+        .minha-foto img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .legenda-foto {
+            background-color: var(--slate-dark);
+            color: #F1F5F9;
+            padding: 16px;
+            margin: 12px 0 0 0;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95em;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* --- Botões de Seta --- */
+        .btn-seta {
+            position: absolute; 
+            top: 43%; 
+            transform: translateY(-50%); 
+            background-color: rgba(255, 255, 255, 0.9); 
+            color: var(--text-main); 
+            border: 1px solid #E2E8F0; 
+            font-size: 18px; 
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; 
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        .btn-seta:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 6px 15px rgba(154, 27, 27, 0.3);
+        }
+
+        .seta-esquerda { left: 25px; }
+        .seta-direita { right: 25px; }
+
+        /* --- Indicadores (Dots) --- */
+        .indicadores-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #CBD5E1;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .dot.ativo {
+            background-color: var(--primary);
+            width: 24px;
+            border-radius: 5px;
+        }
+
+        /* --- Botão Voltar --- */
+        .btn-voltar {
+            margin-top: 40px;
+            padding: 14px 32px; 
+            background-color: var(--text-main); 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            font-size: 1em;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-voltar:hover {
+            background-color: #0F172A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #1E293B;
+            color: #94A3B8;
+            font-size: 0.95em;
+            border-top: 5px solid var(--primary);
+            margin-top: 60px;
+        }
+
+        footer p { margin: 0; }
+        .footer-logo { color: white; font-weight: 600; margin-bottom: 8px !important; }
+        .footer-copy { font-size: 0.85em; }
+
+        /* --- Responsividade Celular --- */
+        @media (max-width: 768px) {
+            header { padding: 40px 15px; }
+            header h1 { font-size: 2em; }
+            .titulo-galeria { font-size: 1.6em; }
+            .minha-foto img { height: 350px; }
+            .btn-seta { width: 44px; height: 44px; font-size: 14px; top: 40%; }
+            .seta-esquerda { left: 20px; }
+            .seta-direita { right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mácia Barros Corretora</h1>
+        <p>Galeria da Casa Residencial - Pajuçara</p>
+    </header>
+
+    <main>
+        <h2 class="titulo-galeria">Explore as Fotos do Imóvel</h2>
+        <p class="subtitulo-galeria">Use as setas laterais para navegar pelos ambientes internos e externos.</p>
+
+        <div class="carrossel-wrapper">
+            
+            <div id="container-fotos"></div>
+
+            <button onclick="mudarFoto(-1)" class="btn-seta seta-esquerda" aria-label="Foto anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            
+            <button onclick="mudarFoto(1)" class="btn-seta seta-direita" aria-label="Próxima foto">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        <div class="indicadores-container" id="container-dots"></div>
+
+        <a href="Pag.Imoveis.html" style="text-decoration: none;">
+            <button class="btn-voltar">
+                <i class="fa-solid fa-arrow-left-long"></i> Voltar para a Lista de Imóveis
+            </button>
+        </a>
+
+    </main>
+
+    <footer>
+        <p class="footer-logo">Mácia Barros Corretora de Imóveis</p>
+        <p class="footer-copy">&copy; 2026 Mácia Imóveis. Todos os direitos reservados. Natal/RN.</p>
+    </footer>
+
+    <script>
+        const listaDeFotos = [
+            { url: "pajuçara.png", legenda: "Fachada e Entrada Principal" },
+            { url: "pajuçara1.png", legenda: "Sala de Estar Integrada" },
+            { url: "pajuçara2.jpg", legenda: "Cozinha com Ótimo Acabamento" },
+            { url: "pajuçara3.png", legenda: "Dormitório Amplo e Ventilado" },
+            { url: "pajuçara4.png", legenda: "Banheiro Residencial" },
+        ];
+
+        const containerFotos = document.getElementById("container-fotos");
+        const containerDots = document.getElementById("container-dots");
+        let fotoAtual = 0; 
+        
+        // Geração da estrutura de fotos e dots indicadores
+        listaDeFotos.forEach((foto, index) => {
+            let displayInicial = (index === 0) ? "block" : "none";
+            let dotAtivo = (index === 0) ? "ativo" : "";
+            
+            containerFotos.innerHTML += `
+                <div class="minha-foto" style="display: ${displayInicial};">
+                    <img src="${foto.url}" alt="${foto.legenda}">
+                    <p class="legenda-foto">
+                        Imóvel Pajuçara &nbsp;|&nbsp; Foto ${index + 1} de ${listaDeFotos.length} ${foto.legenda ? `— ${foto.legenda}` : ''}
+                    </p>
+                </div>
+            `;
+
+            containerDots.innerHTML += `<div class="dot ${dotAtivo}"></div>`;
+        });
+
+        function mudarFoto(direcao) {
+            let fotos = document.getElementsByClassName("minha-foto");
+            let dots = document.getElementsByClassName("dot");
+            
+            // Oculta imagem e remove o estado ativo do dot atual
+            fotos[fotoAtual].style.display = "none";
+            dots[fotoAtual].classList.remove("ativo");
+            
+            fotoAtual = fotoAtual + direcao;
+            
+            // Loop infinito do carrossel
+            if (fotoAtual >= fotos.length) { fotoAtual = 0; }
+            if (fotoAtual < 0) { fotoAtual = fotos.length - 1; }
+            
+            // Mostra a nova imagem e ativa o novo dot indicador
+            fotos[fotoAtual].style.display = "block";
+            dots[fotoAtual].classList.add("ativo");
+        }
+    </script>
+
+</body>
+</html>

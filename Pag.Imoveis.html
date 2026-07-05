@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mácia Barros Corretora - Imóveis no RN</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Variáveis de Cores Universais --- */
+        :root {
+            --primary: #9A1B1B;       /* Vermelho Vinho Elegante */
+            --primary-hover: #7A1212;
+            --secondary: #1E3A8A;     /* Azul Marinho */
+            --secondary-hover: #152B69;
+            --whatsapp: #128C7E;      
+            --whatsapp-hover: #0E7064;
+            --bg-body: #F4F6F9;       
+            --text-main: #1E293B;     
+            --text-muted: #64748B;    
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, #7A1212 0%, #9A1B1B 100%);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            margin: 12px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* --- Barra de Filtros --- */
+        .filtro-section {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #EDF2F7;
+        }
+
+        .container-filtros {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filtro-campo {
+            padding: 14px 16px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.95em;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .filtro-campo:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(154, 27, 27, 0.15);
+        }
+
+        /* --- Layout Principal --- */
+        main {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 24px;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2em;
+            font-weight: 800;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .titulo-secao::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid-imoveis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        /* --- Cards de Imóveis --- */
+        .card-imovel {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-imovel:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .img-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-imovel:hover .img-container img {
+            transform: scale(1.08);
+        }
+
+        .tag-status {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        .tag-status i {
+            color: var(--primary);
+            margin-right: 4px;
+        }
+
+        .card-conteudo {
+            padding: 24px;
+        }
+
+        .card-titulo {
+            margin: 0 0 8px 0;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .card-preco {
+            font-size: 1.6em;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 0 0 16px 0;
+        }
+
+        .card-infos {
+            border-top: 1px solid #EDF2F7;
+            border-bottom: 1px solid #EDF2F7;
+            padding: 16px 0;
+            margin-bottom: 24px;
+            color: var(--text-muted);
+            font-size: 0.95em;
+            display: flex;
+            gap: 15px;
+        }
+
+        .card-infos span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* --- Botões --- */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn-fotos { background-color: var(--secondary); color: white; }
+        .btn-fotos:hover { background-color: var(--secondary-hover); }
+
+        .btn-whatsapp { background-color: var(--whatsapp); color: white; }
+        .btn-whatsapp:hover { background-color: var(--whatsapp-hover); }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #1E293B;
+            color: white;
+            border-top: 5px solid var(--primary);
+        }
+
+        footer p { margin: 8px 0; }
+        .footer-logo { font-weight: 700; font-size: 1.2em; }
+        .footer-copy { font-size: 0.85em; color: var(--text-muted); }
+
+        /* --- Responsividade --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2em; }
+            .container-filtros { flex-direction: column; gap: 12px; }
+            .filtro-campo { width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>Mácia Barros Corretora</h1>
+        <p>Encontre o imóvel perfeito no Rio Grande do Norte</p>
+    </header>
+
+    <section class="filtro-section">
+        <div class="container-filtros">
+            <input type="text" id="campoPesquisa" onkeyup="filtrarImoveis()" placeholder="🔍 Pesquise por localização ou nome..." class="filtro-campo" style="flex: 2;">
+            
+            <select id="filtroTipo" onchange="filtrarImoveis()" class="filtro-campo" style="flex: 1; cursor: pointer;">
+                <option value="todos">📂 Todos os Tipos</option>
+                <option value="galpao">Galpões</option>
+                <option value="apartamento">Apartamentos</option>
+                <option value="predio">Prédios</option>
+                <option value="casa">Casas Residenciais</option>
+            </select>
+
+            <input type="number" id="campoPreco" onkeyup="filtrarImoveis()" placeholder="💵 Valor máximo (ex: 150000)..." class="filtro-campo" style="flex: 1.5;">
+        </div>
+    </section>
+
+    <main>
+        <div style="text-align: right; margin-bottom: 20px;">
+            <a href="login.html" style="color: var(--primary); text-decoration: none; font-weight: bold;"><i class="fa-solid fa-lock"></i> Acesso Administrativo</a>
+        </div>
+
+        <h2 class="titulo-secao">Imóveis em Destaque</h2>
+        
+        <div class="grid-imoveis" id="lista-grid-imoveis">
+            
+            </div> 
+    </main>
+
+    <footer>
+        <p class="footer-logo">Mácia Barros Corretora de Imóveis</p>
+        <p class="footer-copy">&copy; 2026 Mácia Imóveis. Todos os direitos reservados. Natal/RN.</p>
+    </footer>
+
+    <script>
+        // 1. LISTA DE IMÓVEIS PADRÃO (Fixos no sistema)
+        const imoveisPadrao = [
+            {
+                nome: "Casa Residencial - Pajuçara",
+                tipo: "casa",
+                preco: 135000,
+                foto: "pajuçara.png",
+                ambientes: "2 Ambientes",
+                banheiros: "1 Banheiro",
+                linkFotos: "Fotos.pajuçara.html"
+            },
+            {
+                nome: "Prédio Comercial - Pompeia",
+                tipo: "predio",
+                preco: 970000,
+                foto: "pompeia.jpg",
+                ambientes: "4 Dormitórios",
+                banheiros: "8 Banheiros",
+                linkFotos: "Fotos.pompeia.html"
+            }
+        ];
+
+        // 2. FUNÇÃO PARA CARREGAR OS IMÓVEIS (FIXOS + CADASTRADOS)
+        function renderizarImoveis() {
+            const grid = document.getElementById("lista-grid-imoveis");
+            grid.innerHTML = ""; // Limpa a tela antes de renderizar
+
+            // Puxa os imóveis criados pelo formulário que ficaram guardados no LocalStorage
+            let imoveisNovos = JSON.parse(localStorage.getItem("imoveisCadastrados")) || [];
+            
+            // Une as duas listas em uma só
+            let todosImoveis = [...imoveisPadrao, ...imoveisNovos];
+
+            // Renderiza cada um deles dinamicamente usando a nova estrutura visual premium
+            todosImoveis.forEach(imovel => {
+                // Formatação simples para exibição do preço brasileiro (ex: 135.000)
+                let precoFormatado = parseFloat(imovel.preco).toLocaleString('pt-BR');
+
+                grid.innerHTML += `
+                    <div class="card-imovel" data-tipo="${imovel.tipo}" data-nome="${imovel.nome.toLowerCase()}" data-preco="${imovel.preco}">
+                        <div class="img-container">
+                            <img src="${imovel.foto}" alt="${imovel.nome}">
+                            <span class="tag-status"><i class="fa-solid fa-key"></i> À Venda</span>
+                        </div>
+                        <div class="card-conteudo">
+                            <h3 class="card-titulo">${imovel.nome}</h3>
+                            <p class="card-preco">R$ ${precoFormatado}</p>
+                            
+                            <div class="card-infos">
+                                <span><i class="fa-solid fa-door-open" style="color: var(--primary);"></i> ${imovel.ambientes}</span>
+                                <span><i class="fa-solid fa-shower" style="color: var(--primary);"></i> ${imovel.banheiros}</span>
+                            </div>
+                            
+                            <a href="${imovel.linkFotos}" style="text-decoration: none;">
+                                <button class="btn btn-fotos"><i class="fa-solid fa-images"></i> Ver Galeria</button>
+                            </a>
+                            <a href="https://api.whatsapp.com/send?phone=558487295768&text=Olá%20Mácia,%20vi%20o%20seu%20site%20e%20gostaria%20de%20informações!" target="_blank" style="text-decoration: none;">
+                                <button class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Falar com a Corretora</button>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // 3. SISTEMA DE FILTRO (Adaptado para ler a estrutura dinâmica)
+        function filtrarImoveis() {
+            let textoPesquisa = document.getElementById("campoPesquisa").value.toLowerCase();
+            let tipoSelecionado = document.getElementById("filtroTipo").value;
+            let valorPesquisa = document.getElementById("campoPreco").value;
+            
+            let imoveis = document.getElementsByClassName("card-imovel");
+            
+            for (let i = 0; i < imoveis.length; i++) {
+                let imovel = imoveis[i];
+                
+                let nomeImovel = imovel.getAttribute("data-nome");
+                let tipoImovel = imovel.getAttribute("data-tipo");
+                let precoImovel = parseFloat(imovel.getAttribute("data-preco"));
+                
+                let correspondeTexto = nomeImovel.includes(textoPesquisa);
+                let correspondeTipo = (tipoSelecionado === "todos") || (tipoImovel === tipoSelecionado);
+                let correspondePreco = (valorPesquisa === "") || (precoImovel <= parseFloat(valorPesquisa));
+                
+                if (correspondeTexto && correspondeTipo && correspondePreco) {
+                    imovel.style.display = "block";
+                } else {
+                    imovel.style.display = "none";
+                }
+            }
+        }
+
+        // Executa a montagem dos imóveis assim que a página abre
+        window.onload = renderizarImoveis;
+    </script>
+
+</body>
+</html>
